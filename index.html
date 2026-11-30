@@ -230,7 +230,14 @@
   nav .links a[aria-current="true"]{color:var(--ink)}
   nav .links a[aria-current="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--ink)}
   @media (max-width:1060px){nav .links{gap:22px}}
-  .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);font:500 13px/1 'Manrope';letter-spacing:.06em;padding:0 16px;min-height:40px;border-radius:999px;cursor:pointer}
+  .menu-btn{display:none;background:none;border:0;color:var(--ink);width:44px;height:44px;padding:0;margin-right:-12px;justify-content:center;cursor:pointer}
+  .bars{position:relative;display:block;width:20px;height:1.5px;background:currentColor;transition:background .2s}
+  .bars::before,.bars::after{content:"";position:absolute;left:0;width:20px;height:1.5px;background:currentColor;transition:transform .25s ease}
+  .bars::before{top:-6px}.bars::after{top:6px}
+  .menu-btn[aria-expanded="true"] .bars{background:transparent}
+  .menu-btn[aria-expanded="true"] .bars::before{transform:translateY(6px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] .bars::after{transform:translateY(-6px) rotate(-45deg)}
+  @media (prefers-reduced-motion:reduce){.bars,.bars::before,.bars::after{transition:none}}
   .mobile-menu{position:fixed;inset:76px 0 0 0;z-index:9;background:var(--bg);padding:24px var(--pad)}
   .mobile-menu nav{display:flex;flex-direction:column;align-items:stretch;gap:0;font-size:inherit;color:var(--ink)}
   header nav{margin-left:auto}
@@ -275,7 +282,7 @@
         <button type="button" data-set="en" aria-pressed="true">EN</button>
         <button type="button" data-set="pt" aria-pressed="false">PT</button>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"><span lang="en">Menu</span><span lang="pt">Menu</span></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"><span class="bars" aria-hidden="true"></span><span class="sr-only"><span lang="en">Menu</span><span lang="pt">Menu</span></span></button>
     </nav>
   </div>
 </header>
