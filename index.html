@@ -43,7 +43,7 @@
   .mark{font-weight:600;letter-spacing:.02em;text-decoration:none;font-size:16px}
   nav{display:flex;align-items:center;gap:32px;font-size:14px;color:var(--muted)}
   nav a{text-decoration:none;transition:color .2s}
-  nav a:hover{color:var(--ink)}
+  @media (hover:hover){nav a:hover{color:var(--ink)}}
   .lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px}
   .lang button{background:none;border:0;color:var(--muted);font:500 12px/1 'Manrope';letter-spacing:.06em;padding:8px 11px;border-radius:999px;cursor:pointer;min-height:32px}
   .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
@@ -59,9 +59,9 @@
   .hero p.lead{font-size:clamp(17px,1.4vw,19px);color:var(--muted);max-width:480px;margin-top:26px}
   .actions{display:flex;gap:28px;align-items:center;margin-top:40px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;transition:transform .18s ease, background .18s}
-  .btn:hover{transform:translateY(-2px);background:#fff}
+  @media (hover:hover){.btn:hover{transform:translateY(-2px);background:#fff}}
   .link{font-size:15px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--faint);padding-bottom:3px;transition:color .2s,border-color .2s}
-  .link:hover{color:var(--ink);border-color:var(--ink)}
+  @media (hover:hover){.link:hover{color:var(--ink);border-color:var(--ink)}}
   .portrait{aspect-ratio:4/5;width:100%;max-width:460px;margin:0;justify-self:end;position:relative;overflow:hidden;
     background:radial-gradient(ellipse 60% 55% at 50% 38%,#2A2A2A 0%,#151515 55%,#0A0A0A 100%)}
   .portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);display:block}
@@ -95,13 +95,13 @@
   /* projects */
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:8px}
   .card{background:var(--bg);padding:34px 30px 32px;display:flex;flex-direction:column;min-height:280px;text-decoration:none;transition:background .25s}
-  a.card:hover{background:var(--bg-2)}
+  @media (hover:hover){a.card:hover{background:var(--bg-2)}}
   .card .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
   .card h3{font-weight:500;font-size:22px;margin-top:18px;letter-spacing:-.01em}
   .card p{color:var(--muted);font-size:15px;margin-top:12px;flex:1}
   .card .go{font-size:14px;color:var(--ink);margin-top:24px;display:inline-flex;gap:8px;align-items:center}
   .card .go span{transition:transform .2s}
-  a.card:hover .go span{transform:translateX(4px)}
+  @media (hover:hover){a.card:hover .go span{transform:translateX(4px)}}
   @media (max-width:960px){.cards{grid-template-columns:1fr}}
 
   /* contact */
@@ -143,7 +143,7 @@
   .film-grid img{width:100%;height:auto;display:block}
   .film h2{margin-top:28px}
   .link.soon{border-bottom-style:dashed;cursor:default}
-  .link.soon:hover{color:var(--muted);border-color:var(--faint)}
+  @media (hover:hover){.link.soon:hover{color:var(--muted);border-color:var(--faint)}}
   @media (max-width:860px){.film-grid{grid-template-columns:1fr}}
 
   .contact-band{align-items:flex-start}
@@ -152,11 +152,6 @@
   .contact-band .band-text{max-width:440px;padding:110px 0 80px}
   .contact-band h2{font-size:clamp(32px,3.2vw,44px)}
   .contact-band .actions{margin-top:40px}
-  .contact-band .btn{background:#121212;color:#F2F2F0}
-  .contact-band .btn:hover{background:#000}
-  .contact-band .link{color:#3C3C3A;border-color:#8A8A86}
-  .contact-band .link:hover{color:#000;border-color:#000}
-  @media (max-width:860px){.contact-band .btn{background:var(--ink);color:var(--bg)}.contact-band .link{color:var(--muted);border-color:var(--faint)}}
 
   /* contact: icons, copy email, CV */
   .contact-band .actions{gap:12px}
@@ -183,7 +178,8 @@
   .prow:first-child{border-top:1px solid var(--line)}
   .ptop{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
   .prow h3{font-weight:300;font-size:clamp(40px,7vw,104px);letter-spacing:-.04em;line-height:1.02;color:#6E6E6A;transition:color .3s}
-  a.prow:hover h3,a.prow:focus-visible h3{color:var(--ink)}
+  a.prow:focus-visible h3{color:var(--ink)}
+  @media (hover:hover){a.prow:hover h3{color:var(--ink)}}
   .prow .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
   .prow p{color:var(--muted);font-size:16px;line-height:1.6;max-width:580px;margin-top:12px}
   @media (max-width:640px){.ptop{flex-direction:column;gap:6px}}
@@ -219,7 +215,7 @@
   .now-list dd{font-size:18px;line-height:1.5}
   @media (max-width:560px){.now-list>div{grid-template-columns:1fr;gap:4px}}
   .status{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font-size:14px;color:var(--muted);text-decoration:none;transition:color .2s}
-  .status:hover{color:var(--ink)}
+  @media (hover:hover){.status:hover{color:var(--ink)}}
   .status .dot{width:8px;height:8px;border-radius:50%;background:#7FD18B;box-shadow:0 0 0 4px rgba(127,209,139,.15)}
 
   .ptype .prow:first-child h3{color:var(--ink)}
