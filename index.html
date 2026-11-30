@@ -158,6 +158,25 @@
   .contact-band .link:hover{color:#000;border-color:#000}
   @media (max-width:860px){.contact-band .btn{background:var(--ink);color:var(--bg)}.contact-band .link{color:var(--muted);border-color:var(--faint)}}
 
+  /* contact: icons, copy email, CV */
+  .contact-band .actions{gap:12px}
+  .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;background:#121212;color:#F2F2F0;transition:background .18s}
+  .icon-btn[hidden]{display:none}
+  @media (hover:hover){.icon-btn:hover{background:#000}}
+  .contact-lines{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:22px}
+  .cline{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:40px;background:none;border:0;padding:0;font:400 15px/1.4 'Manrope',system-ui,sans-serif;color:#3C3C3A;text-decoration:none;cursor:pointer;transition:color .2s}
+  .cline[hidden]{display:none}
+  @media (hover:hover){.cline:hover{color:#000}}
+  .tip{position:absolute;left:100%;top:50%;transform:translate(10px,-50%);background:#121212;color:#F2F2F0;font-size:12px;font-weight:500;letter-spacing:.04em;padding:6px 10px;white-space:nowrap;pointer-events:none}
+  .tip[hidden]{display:none}
+  @media (max-width:860px){
+    .icon-btn{width:44px;height:44px;background:var(--ink);color:var(--bg)}
+    .cline{color:var(--muted);min-height:44px}
+    .tip{background:var(--ink);color:var(--bg)}
+  }
+  @media (max-width:860px) and (hover:hover){.icon-btn:hover{background:#fff}.cline:hover{color:var(--ink)}}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
   /* projects: big type */
   .ptype{margin-top:48px}
   .prow{display:block;padding:28px 0;border-bottom:1px solid var(--line);text-decoration:none}
@@ -441,9 +460,13 @@
         <p class="label"><span lang="en">Contact</span><span lang="pt">Contacto</span></p>
         <h2><span lang="en">Looking for a QA Lead or an Engineering Manager? Let's talk.</span><span lang="pt">Procuras um QA Lead ou um Engineering Manager? Vamos falar.</span></h2>
         <div class="actions">
-          <a class="btn" href="https://www.linkedin.com/in/ruialvespt" rel="noopener">LinkedIn</a>
-          <a class="link" id="email-link" href="#contact" hidden><span lang="en">Send an email</span><span lang="pt">Enviar email</span></a>
-          <a class="link" href="assets/Rui_Alves_CV.pdf" download><span lang="en">Download CV</span><span lang="pt">Descarregar CV</span></a>
+          <a class="icon-btn" href="https://www.linkedin.com/in/ruialvespt" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg><span class="sr-only">LinkedIn <span lang="en">(opens in a new tab)</span><span lang="pt">(abre num novo separador)</span></span></a>
+          <a class="icon-btn" id="email-link" href="#contact" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></svg><span class="sr-only"><span lang="en">Send an email</span><span lang="pt">Enviar email</span></span></a>
+        </div>
+        <div class="contact-lines">
+          <button class="cline" id="email-copy" type="button" hidden><span id="email-text"></span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></g></svg><span class="sr-only"><span lang="en">Copy</span><span lang="pt">Copiar</span></span><span class="tip" id="email-tip" aria-hidden="true" hidden><span lang="en">Copied!</span><span lang="pt">Copiado!</span></span></button>
+          <span class="sr-only" id="email-status" aria-live="polite"></span>
+          <a class="cline" href="assets/Rui_Alves_CV.pdf" download><span lang="en">Download CV</span><span lang="pt">Descarregar CV</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5 5 5 5-5M5 19.5h14"/></svg></a>
         </div>
       </div>
     </div>

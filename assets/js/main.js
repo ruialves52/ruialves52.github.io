@@ -29,9 +29,39 @@ const root = document.documentElement;
 
   // email: assembled here so it is not written in the page for address harvesters
   const emailLink=document.getElementById('email-link');
-  if(emailLink){
-    const parts=['contacto','ruialves.pt'];
-    emailLink.setAttribute('href','mailto:'+parts.join('@'));
-    emailLink.setAttribute('title',parts.join('@'));
+  const emailText=document.getElementById('email-text');
+  const copyBtn=document.getElementById('email-copy');
+  const tip=document.getElementById('email-tip');
+  const status=document.getElementById('email-status');
+  if(emailLink && emailText && copyBtn && tip && status){
+    const address=['contacto','ruialves.pt'].join('@');
+    emailLink.setAttribute('href','mailto:'+address);
+    emailText.textContent=address;
     emailLink.hidden=false;
+    copyBtn.hidden=false;
+
+    let copyTimer=null;
+
+    // fallback for browsers without the Clipboard API: select the address and copy it
+    function fallbackCopy(){
+      const sel=window.getSelection(), range=document.createRange();
+      range.selectNodeContents(emailText);
+      sel.removeAllRanges(); sel.addRange(range);
+      let ok=false;
+      try{ ok=document.execCommand('copy'); }catch(e){}
+      if(ok) sel.removeAllRanges(); // if it failed, leave it selected so it can be copied by hand
+      return ok;
+    }
+    function showCopied(){
+      tip.hidden=false;
+      status.textContent=root.classList.contains('pt') ? 'Copiado!' : 'Copied!';
+      clearTimeout(copyTimer);
+      copyTimer=setTimeout(()=>{ tip.hidden=true; status.textContent=''; },2000);
+    }
+    copyBtn.addEventListener('click',()=>{
+      const copied=(navigator.clipboard && window.isSecureContext)
+        ? navigator.clipboard.writeText(address).then(()=>true, ()=>fallbackCopy())
+        : Promise.resolve(fallbackCopy());
+      copied.then(ok=>{ if(ok) showCopied(); });
+    });
   }
