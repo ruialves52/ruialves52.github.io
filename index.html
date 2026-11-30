@@ -68,7 +68,8 @@
   .portrait .ph{position:absolute;inset:auto 0 22px 0;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
   @media (max-width:860px){
     .hero{grid-template-columns:1fr;min-height:auto;padding:40px var(--pad) 72px}
-    .portrait{justify-self:start;max-width:340px;order:-1}
+    .portrait{justify-self:center;max-width:340px;aspect-ratio:1;order:-1}
+    .portrait img{object-position:50% 35%}
   }
 
   /* sections */
