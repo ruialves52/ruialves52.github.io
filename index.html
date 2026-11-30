@@ -188,6 +188,22 @@
   .prow p{color:var(--muted);font-size:16px;line-height:1.6;max-width:580px;margin-top:12px}
   @media (max-width:640px){.ptop{flex-direction:column;gap:6px}}
 
+  /* papers: expandable list */
+  .papers summary{display:block;list-style:none;cursor:pointer}
+  .papers summary::-webkit-details-marker{display:none}
+  .papers .pdesc{display:block;color:var(--muted);font-size:16px;line-height:1.6;max-width:580px;margin-top:12px}
+  .papers .pm{display:inline-block;width:1em;margin-left:12px;text-align:center;color:var(--ink);font-size:16px;letter-spacing:0}
+  .papers .pm::before{content:"+"}
+  .papers[open] .pm::before{content:"\2212"}
+  .papers[open] h3,.papers summary:focus-visible h3{color:var(--ink)}
+  @media (hover:hover){.papers summary:hover h3{color:var(--ink)}}
+  .paper-list{list-style:none;margin-top:22px;max-width:720px}
+  .paper-list li{padding:14px 0;border-top:1px solid var(--line)}
+  .paper-list a{color:var(--ink);text-decoration:none;font-size:17px;line-height:1.45;transition:color .2s}
+  .paper-list .arr{color:var(--muted)}
+  @media (hover:hover){.paper-list a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.paper-list a:hover .arr{color:var(--ink)}}
+  .paper-list .venue{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+
   @media (min-width:861px){
     #about .wrap{max-width:none;padding-left:clamp(22px,5vw,72px)}
     #about .band-text{max-width:600px}
@@ -415,11 +431,19 @@
           <p lang="en">A free job-search assistant built on Claude, for people in any field. I'm building it for my own search and sharing it as I go.</p>
           <p lang="pt">Um assistente gratuito de procura de emprego construído com o Claude, para pessoas de qualquer área. Estou a construí-lo para a minha procura e a partilhá-lo à medida que avança.</p>
         </div>
-        <div class="prow">
-          <div class="ptop"><h3><span lang="en">Four papers</span><span lang="pt">Quatro artigos</span></h3><span class="k"><span lang="en">Research</span><span lang="pt">Investigação</span></span></div>
-          <p lang="en">RFID and multi-agent systems for monitoring patients in intensive care, published at IEEE IEEM and in Springer proceedings (2012–2013).</p>
-          <p lang="pt">RFID e sistemas multiagente para monitorizar doentes nos cuidados intensivos, publicados no IEEE IEEM e em atas da Springer (2012–2013).</p>
-        </div>
+        <details class="prow papers">
+          <summary>
+            <span class="ptop"><h3><span lang="en">Four papers</span><span lang="pt">Quatro artigos</span></h3><span class="k"><span lang="en">Research</span><span lang="pt">Investigação</span><span class="pm" aria-hidden="true"></span></span></span>
+            <span class="pdesc" lang="en">RFID and multi-agent systems for monitoring patients in intensive care, published at IEEE IEEM and in Springer proceedings (2012–2013).</span>
+            <span class="pdesc" lang="pt">RFID e sistemas multiagente para monitorizar doentes nos cuidados intensivos, publicados no IEEE IEEM e em atas da Springer (2012–2013).</span>
+          </summary>
+          <ul class="paper-list">
+            <li><a href="https://repositorium.uminho.pt/entities/publication/cc54e9a9-d895-4833-8786-0c72dbd80703" target="_blank" rel="noopener noreferrer">Extending a Patient Monitoring System with Identification and Localisation<span class="sr-only"> <span lang="en">(opens in a new tab)</span><span lang="pt">(abre num novo separador)</span></span><span class="arr" aria-hidden="true">&nbsp;↗</span></a><span class="venue">IEEE IEEM 2013</span></li>
+            <li><a href="https://link.springer.com/chapter/10.1007/978-3-319-00563-8_17" target="_blank" rel="noopener noreferrer">Modeling Intelligent Agents to Integrate a Patient Monitoring System<span class="sr-only"> <span lang="en">(opens in a new tab)</span><span lang="pt">(abre num novo separador)</span></span><span class="arr" aria-hidden="true">&nbsp;↗</span></a><span class="venue">PAAMS 2013 (Springer)</span></li>
+            <li><a href="https://repositorium.uminho.pt/entities/publication/6ce906aa-71aa-4904-a5ba-16d916058f8f" target="_blank" rel="noopener noreferrer">Monitoring Intelligent System for the ICU using RFID and Multi-Agent Systems<span class="sr-only"> <span lang="en">(opens in a new tab)</span><span lang="pt">(abre num novo separador)</span></span><span class="arr" aria-hidden="true">&nbsp;↗</span></a><span class="venue">IEEE IEEM 2012</span></li>
+            <li><a href="https://link.springer.com/chapter/10.1007/978-3-642-34624-8_32" target="_blank" rel="noopener noreferrer">An Intelligent Patient Monitoring System<span class="sr-only"> <span lang="en">(opens in a new tab)</span><span lang="pt">(abre num novo separador)</span></span><span class="arr" aria-hidden="true">&nbsp;↗</span></a><span class="venue">ISMIS 2012 (Springer)</span></li>
+          </ul>
+        </details>
       </div>
     </div>
   </section>
